@@ -1,0 +1,52 @@
+<div class="p-4 md:p-6 max-w-3xl mx-auto">
+  <div class="flex flex-col items-start text-left mb-1.5">
+    <h1  routerLink="/" class="text-3xl font-semibold cursor-pointer">Tarefas</h1>
+    <h2 class="text-gray-400">Nova tarefa</h2>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4 bg-gray-50 rounded-xl p-4 md:p-6 ">
+    <!-- Title -->
+    <div>
+      <label class="block text-sm font-medium mb-1 text-blue-900">Nome</label>
+      <input
+        type="text"
+        formControlName="title"
+        class="w-full rounded-lg  px-3 py-2 bg-white text-blue-800"
+      />
+      <div *ngIf="titleCtrl?.touched && titleCtrl?.invalid" class="text-sm text-red-600 mt-1">
+        O título é obrigatório.
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label class="block text-sm font-medium mb-1 text-blue-900">Descrição</label>
+      <textarea
+        formControlName="description"
+        rows="4"
+        class="w-full rounded-lg px-3 py-2  bg-white text-blue-400"
+      ></textarea>
+    </div>
+
+    <!-- Image + Actions -->
+<div class="flex items-center justify-between w-full">
+  <!-- Image Upload -->
+  <div class="flex flex-col items-start">
+    <label for="fileInput" class="bg-white mb-2 px-4 py-2 rounded-lg shadow border hover:shadow-md">
+      Selecionar imagem
+    </label>
+    <input id="fileInput" type="file" accept="image/*" (change)="onFileChange($event)" />
+    <div *ngIf="preview" class="mt-3">
+      <img [src]="preview" alt="preview" class="h-24 w-24 object-cover rounded" />
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <button
+    type="submit"
+    class="text-blue-900 px-4 py-2 rounded-lg shadow hover:shadow-md bg-green-100 ml-4 mb-8.5"
+  >
+    Salvar tarefa
+  </button>
+</div>
+  </form>
+</div>

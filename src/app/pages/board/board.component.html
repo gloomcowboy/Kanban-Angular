@@ -1,0 +1,106 @@
+<div class="flex justify-start mb-6">
+  <div class="flex flex-col items-end text-left mb-1.5">
+    <div>
+      <h1 class="text-3xl font-semibold mt-4 ml-2.5">Tarefas</h1>
+      <h2 class="text-sm text-gray-600 ml-2.5">Lista de tarefas pessoais</h2>
+    </div>
+    <a
+      routerLink="/new-task"
+      class="px-4 py-2 rounded-lg shadow border hover:shadow-md text-sm mr-11 mt-5 "
+    >
+      Nova Tarefa
+    </a>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4">
+  
+  <!-- NAO INICIADO -->
+  <div class="bg-gray-50 rounded-lg p-3">
+    <h2 class="font-medium mb-3 bg-gray-200 rounded-full px-4 py-1 inline-block ">Não iniciado</h2>
+    <div
+      cdkDropList
+      id="nao-iniciado"
+      [cdkDropListData]="naoIniciado"
+      [cdkDropListConnectedTo]="['em-progresso', 'cancelado', 'finalizado']" 
+      (cdkDropListDropped)="drop($event, 'nao-iniciado')"
+      class="space-y-3 min-h-[50px]"
+    >
+      <div *ngFor="let task of naoIniciado; trackBy: trackById" cdkDrag class="bg-white p-3 rounded-lg shadow border border-gray-300">
+        <h3 class="font-semibold">
+          <a [routerLink]="['/edit', task.id]" class="hover:text-blue-300">{{task.title}}</a>
+        </h3>
+        <p class="text-sm text-gray-600">{{task.description}}</p>
+        <img *ngIf="task.image" [src]="task.image" class="mt-2 h-20 w-full object-cover rounded" />
+        <button class=" cursor-pointer mt-2 text-xs text-red-200  hover:text-red-600" (click)="removeTask(task.id)">Remover</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EM PROGRESSO -->
+  <div class="bg-gray-50 rounded-lg p-3">
+    <h2 class="font-medium mb-3 bg-purple-100 rounded-full px-4 py-1 inline-block ">Em Progresso</h2>
+    <div
+      cdkDropList
+      id="em-progresso"
+      [cdkDropListData]="emProgresso"
+      [cdkDropListConnectedTo]="['nao-iniciado', 'cancelado', 'finalizado']"
+      (cdkDropListDropped)="drop($event, 'em-progresso')"
+      class="space-y-3 min-h-[50px]"
+    >
+      <div *ngFor="let task of emProgresso; trackBy: trackById" cdkDrag class="bg-white p-3 rounded-lg shadow border border-gray-300">
+        <h3 class="font-semibold">
+          <a [routerLink]="['/edit', task.id]" class="hover:text-blue-300">{{task.title}}</a>
+        </h3>
+        <p class="text-sm text-gray-600">{{task.description}}</p>
+        <img *ngIf="task.image" [src]="task.image" class="mt-2 h-20 w-full object-cover rounded" />
+        <button class=" cursor-pointer mt-2 text-xs text-red-200  hover:text-red-600" (click)="removeTask(task.id)">Remover</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCELADO -->
+  <div class="bg-gray-50 rounded-lg p-3">
+    <h2 class="font-medium mb-3 bg-red-100 rounded-full px-4 py-1 inline-block ">Cancelado</h2>
+    <div
+      cdkDropList
+      id="cancelado"
+      [cdkDropListData]="cancelado"
+      [cdkDropListConnectedTo]="['nao-iniciado', 'em-progresso', 'finalizado']"
+      (cdkDropListDropped)="drop($event, 'cancelado')"
+      class="space-y-3 min-h-[50px]"
+    >
+      <div *ngFor="let task of cancelado; trackBy: trackById" cdkDrag class="bg-white p-3 rounded-lg shadow border border-gray-300">
+        <h3 class="font-semibold">
+          <a [routerLink]="['/edit', task.id]" class="hover:text-blue-300">{{task.title}}</a>
+        </h3>
+        <p class="text-sm text-gray-600">{{task.description}}</p>
+        <img *ngIf="task.image" [src]="task.image" class="mt-2 h-20 w-full object-cover rounded" />
+        <button class=" cursor-pointer mt-2 text-xs text-red-200  hover:text-red-600" (click)="removeTask(task.id)">Remover</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINALIZADO -->
+  <div class="bg-gray-50 rounded-lg p-3">
+    <h2 class="font-medium mb-3 bg-green-100 rounded-full px-4 py-1 inline-block ">Finalizado</h2>
+    <div
+      cdkDropList
+      id="finalizado"
+      [cdkDropListData]="finalizado"
+      [cdkDropListConnectedTo]="['nao-iniciado', 'em-progresso','cancelado']"
+      (cdkDropListDropped)="drop($event, 'finalizado')"
+      class="space-y-3 min-h-[50px]"
+    >
+      <div *ngFor="let task of finalizado; trackBy: trackById" cdkDrag class="bg-white p-3 rounded-lg shadow border border-gray-300">
+        <h3 class="font-semibold">
+          <a [routerLink]="['/edit', task.id]" class="hover:text-blue-300">{{task.title}}</a>
+        </h3>
+        <p class="text-sm text-gray-600">{{task.description}}</p>
+        <img *ngIf="task.image" [src]="task.image" class="mt-2 h-20 w-full object-cover rounded" />
+        <button class=" cursor-pointer mt-2 text-xs text-red-200  hover:text-red-600" (click)="removeTask(task.id)">Remover</button>
+      </div>
+    </div>
+  </div>
+
+</div>
